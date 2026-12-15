@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Priecīgus Ziemassvētkus!</title>
+    <!-- Pievienojam skaistus Google Fonts burtveidolus -->
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Sniegpārslu fons -->
+    <div class="snow-container" id="snow-container"></div>
+
+    <!-- Galvenā apsveikuma kartīte -->
+    <main class="card">
+        <div class="tree-icon">🎄</div>
+        <h1>Priecīgus Ziemassvētkus!</h1>
+        <p class="subtitle">Lai šie svētki ienes mieru, siltumu un gaišus mirkļus katrā mājā.</p>
+        
+        <button id="reveal-btn" class="magic-btn">Atvērt īpašo vēlējumu ✨</button>
+        
+        <!-- Slēptais interaktīvais bloks -->
+        <div id="secret-message" class="hidden">
+            <p class="wish-text">
+                "Lai Jaunajā gadā piepildās pats trakākais sapnis, 
+                vienmēr ir iemesls pasmaidīt un blakus ir īstie cilvēki! 🥂🎁"
+            </p>
+            <p class="signature">– Tavs draugs</p>
+        </div>
+    </main>
+
+    <!-- Neliels JavaScript kods interaktivitātei un sniegam -->
+    <script>
+        // 1. Pogas klikšķa animācija un vēlējuma parādīšana
+        const btn = document.getElementById('reveal-btn');
+        const secretMessage = document.getElementById('secret-message');
+
+        btn.addEventListener('click', () => {
+            secretMessage.classList.remove('hidden');
+            secretMessage.classList.add('fade-in');
+            btn.textContent = 'Lai brīnumains laiks! ❄️';
+            btn.style.background = '#2e7d32';
+            createBurst();
+        });
+
+        // 2. Krītošo sniegpārslu ģenerēšana fonā
+        const snowContainer = document.getElementById('snow-container');
+        const snowflakes = ['❄', '❅', '❆', '•'];
+
+        for (let i = 0; i < 45; i++) {
+            const flake = document.createElement('div');
+            flake.classList.add('snowflake');
+            flake.textContent = snowflakes[Math.floor(Math.random() * snowflakes.length)];
+            flake.style.left = Math.random() * 100 + 'vw';
+            flake.style.animationDuration = (Math.random() * 5 + 5) + 's'; // 5 līdz 10 sek.
+            flake.style.animationDelay = (Math.random() * 5) + 's';
+            flake.style.fontSize = (Math.random() * 12 + 10) + 'px';
+            flake.style.opacity = Math.random() * 0.7 + 0.3;
+            snowContainer.appendChild(flake);
+        }
+
+        // 3. Svētku zvaigznīšu efekts, nospiežot pogu
+        function createBurst() {
+            const emojis = ['✨', '🎄', '🎁', '⭐', '❄️'];
+            for (let i = 0; i < 25; i++) {
+                const spark = document.createElement('div');
+                spark.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                spark.style.position = 'fixed';
+                spark.style.left = '50%';
+                spark.style.top = '55%';
+                spark.style.fontSize = '24px';
+                spark.style.pointerEvents = 'none';
+                spark.style.transition = 'all 1.2s ease-out';
+                spark.style.zIndex = '100';
+                document.body.appendChild(spark);
+
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 220 + 60;
+                const x = Math.cos(angle) * distance;
+                const y = Math.sin(angle) * distance;
+
+                setTimeout(() => {
+                    spark.style.transform = `translate(${x}px, ${y}px) scale(0.5)`;
+                    spark.style.opacity = '0';
+                }, 20);
+
+                setTimeout(() => spark.remove(), 1250);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Dziļš ziemas nakts debesu fons */
+    background: radial-gradient(circle at top, #1b3b48 0%, #0d1b2a 55%, #050a10 100%);
+    font-family: 'Poppins', sans-serif;
+    color: #ffffff;
+    overflow: hidden;
+    padding: 20px;
+}
+
+/* Sniegpārslu animācija */
+.snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.snowflake {
+    position: absolute;
+    top: -30px;
+    color: #ffffff;
+    user-select: none;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-30px) rotate(0deg);
+    }
+    100% {
+        transform: translateY(105vh) rotate(360deg);
+    }
+}
+
+/* Stikla efekta (Glassmorphism) kartīte */
+.card {
+    position: relative;
+    z-index: 10;
+    max-width: 480px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 24px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.tree-icon {
+    font-size: 4rem;
+    margin-bottom: 10px;
+    animation: sway 3s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+    from { transform: rotate(-4deg); }
+    to { transform: rotate(4deg); }
+}
+
+h1 {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 3.2rem;
+    color: #ffd166;
+    text-shadow: 0 2px 15px rgba(255, 209, 102, 0.4);
+    margin-bottom: 15px;
+    line-height: 1.1;
+}
+
+.subtitle {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: #e0e6ed;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Interaktīvā poga */
+.magic-btn {
+    background: linear-gradient(135deg, #d62828, #9b111e);
+    color: #ffffff;
+... (59 lines left)
+
+style.css
